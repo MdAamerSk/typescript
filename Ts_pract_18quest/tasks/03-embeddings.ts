@@ -20,22 +20,51 @@ import assert from "node:assert/strict";
 import { check, type Equal, type Expect } from "./_check.js";
 
 // TODO 1: an embedding is a list of numbers
-export type Embedding = unknown;
+export type Embedding = number[];
 
 // TODO 2: a document chunk with an id, its text and its embedding
-export type Chunk = unknown;
+export type Chunk = {
+  id:string,
+  text:string,
+  embedding:number[],
+};
 
 // TODO 3: a labelled tuple [chunkId, score]
-export type ScoredChunk = unknown;
+export type ScoredChunk = [
+  string,
+  number
+];
 
 // TODO 4: type and implement cosine similarity
-export function cosineSimilarity(a, b) {
-  throw new Error("TODO");
+export function cosineSimilarity(a: number[], b: number[]): number {
+  let dot = 0;
+  let normA = 0;
+  let normB = 0;
+
+  for (let i = 0; i < a.length; i++) {
+    const x = a[i] ?? 0;
+    const y = b[i] ?? 0;
+    dot += x * y;
+    normA += x * x;
+    normB += y * y;
+  }
+
+  const magA = Math.sqrt(normA);
+  const magB = Math.sqrt(normB);
+
+  if (magA === 0 || magB === 0) return 0;
+  return dot / (magA * magB);
 }
 
 // TODO 5: type and implement: score all chunks, highest first, keep the top k
-export function rankChunks(query, chunks, k = 3) {
-  throw new Error("TODO");
+export function rankChunks(query: Embedding,
+  chunks: Chunk[],
+  k: number = 3,
+): ScoredChunk[] {
+  return chunks
+    .map((chunk): ScoredChunk => [chunk.id, cosineSimilarity(query, chunk.embedding)])
+    .sort(([, scoreA], [, scoreB]) => scoreB - scoreA)
+    .slice(0, k);
 }
 
 // ─────────────── Tests: don't edit below this line ───────────────

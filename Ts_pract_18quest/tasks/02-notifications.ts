@@ -18,20 +18,24 @@ import assert from "node:assert/strict";
 import { check, type Equal, type Expect } from "./_check.js";
 
 // TODO 1: a function type that receives a message (string) and returns nothing
-export type Logger = unknown;
+export type Logger = (message: string) => void;
 
 // TODO 2: type the parameters. `channel` is optional, `retries` defaults to 3
-export function buildNotification(userId, message, channel, retries = 3) {
+export function buildNotification(userId: string,
+  message: string,
+  channel?: string,
+  retries: number = 3,) {
   return { userId, message, channel: channel ?? "email", retries };
 }
 
 // TODO 3: `cb` receives (userId: string, deliveredAt: Date) and returns nothing
-export function onDelivered(userId: string, cb) {
+export function onDelivered(userId: string, cb:(userId: string, deliveredAt: Date) => void,
+) {
   cb(userId, new Date());
 }
 
 // TODO 4: accept any number of user ids and return how many were notified
-export function notifyAll(...userIds) {
+export function notifyAll(...userIds:string[]) {
   return userIds.length;
 }
 

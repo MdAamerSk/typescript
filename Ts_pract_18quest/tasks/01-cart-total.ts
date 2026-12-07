@@ -18,14 +18,21 @@ import assert from "node:assert/strict";
 import { check, type Equal, type Expect } from "./_check.js";
 
 // TODO: describe one item in the cart
-export type CartItem = any;
+export type CartItem = {
+  courseId:string,
+  price:number,
+  quantity:number,
+};
 
 // TODO: describe a coupon
-export type Coupon = any;
+export type Coupon = {
+  code:string,
+  percentOff:number
+};
 
 // TODO: replace every `any` below. Keep the logic the same.
-export function cartTotal(items: any, coupon?: any): any {
-  const subtotal = items.reduce((sum: any, item: any) => sum + item.price * item.quantity, 0);
+export function cartTotal(items: Array<CartItem>, coupon?: Coupon): number {
+  const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
   if (coupon === undefined) return subtotal;
   return subtotal - (subtotal * coupon.percentOff) / 100;
 }
